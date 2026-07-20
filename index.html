@@ -255,14 +255,18 @@ body{background:var(--mori-bg);color:var(--ink);font-family:var(--round);min-hei
       <span class="month-label" id="month-label"></span>
       <button class="week-btn" onclick="changeMonth(1)">&#8250;</button>
     </div>
-    <div class="month-summary" style="grid-template-columns:1fr 1fr">
+    <div class="month-summary" style="grid-template-columns:1fr 1fr 1fr">
       <div class="month-stat">
-        <div class="month-stat-label">🍒 월 식비 합계 (장보기 포함)</div>
+        <div class="month-stat-label">🛒 월 장보기</div>
         <div class="month-stat-val" id="m-food" style="color:var(--cherry)">₩0</div>
       </div>
       <div class="month-stat">
         <div class="month-stat-label">🍽️ 월 외식비</div>
         <div class="month-stat-val" id="m-eat" style="color:var(--eat-out)">₩0</div>
+      </div>
+      <div class="month-stat" style="border-color:var(--cherry-light);background:var(--cherry-pale)">
+        <div class="month-stat-label" style="color:var(--cherry)">🍒 월 합계</div>
+        <div class="month-stat-val" id="m-total" style="color:var(--cherry)">₩0</div>
       </div>
     </div>
     <div class="month-weeks" id="month-weeks"></div>
@@ -480,7 +484,7 @@ function renderMonth(){
   const container=document.getElementById('month-weeks');container.innerHTML='';
   if(!monthKeys.length){
     container.innerHTML='<div class="empty-msg">이 달의 저장된 기록이 없어요<br><small style="font-size:12px">주간 탭에서 저장 버튼을 눌러주세요 🍒</small></div>';
-    ['m-food','m-ingr','m-eat'].forEach(id=>document.getElementById(id).textContent=fmtW(0));
+    ['m-food','m-eat','m-total'].forEach(id=>document.getElementById(id).textContent=fmtW(0));
     return;
   }
   monthKeys.forEach(wk=>{
@@ -504,6 +508,7 @@ function renderMonth(){
   });
   document.getElementById('m-food').textContent=fmtW(mFood);
   document.getElementById('m-eat').textContent=fmtW(mEat);
+  document.getElementById('m-total').textContent=fmtW(mFood+mEat);
 }
 
 render();
